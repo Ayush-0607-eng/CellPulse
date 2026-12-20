@@ -1,0 +1,65 @@
+{
+  "cleaning": {
+    "B0005": {
+      "rows_in": 591458,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "invalid_measurements": 1,
+      "rows_out": 591457
+    },
+    "B0006": {
+      "rows_in": 591458,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "invalid_measurements": 2,
+      "rows_out": 591456
+    },
+    "B0007": {
+      "rows_in": 591458,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "invalid_measurements": 1,
+      "rows_out": 591457
+    },
+    "B0018": {
+      "rows_in": 314676,
+      "missing_values": 6,
+      "duplicate_rows": 0,
+      "invalid_measurements": 0,
+      "rows_out": 314674
+    }
+  },
+  "targets": {
+    "B0005": {
+      "reference_capacity_ah": 1.846327249719927,
+      "end_of_life_cycle": 102,
+      "censored": false,
+      "observed_cycles": 168
+    },
+    "B0006": {
+      "reference_capacity_ah": 2.0251402460314116,
+      "end_of_life_cycle": 61,
+      "censored": false,
+      "observed_cycles": 168
+    },
+    "B0007": {
+      "reference_capacity_ah": 1.8806626717011388,
+      "end_of_life_cycle": 125,
+      "censored": false,
+      "observed_cycles": 168
+    },
+    "B0018": {
+      "reference_capacity_ah": 1.8431955317089987,
+      "end_of_life_cycle": 77,
+      "censored": false,
+      "observed_cycles": 132
+    }
+  },
+  "cycle_table_validation": {
+    "rows": 636,
+    "capacity_out_of_range": 0,
+    "duplicate_battery_cycle_keys": 0,
+    "chronological_order_consistent": true,
+    "rows_with_any_missing_feature": 20
+  }
+}

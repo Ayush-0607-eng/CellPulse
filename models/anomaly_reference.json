@@ -1,0 +1,24 @@
+{
+  "median": {
+    "mean_voltage": 3.5025200757459167,
+    "min_voltage": 2.4210344794657197,
+    "voltage_std": 0.24408890199941002,
+    "mean_temperature": 32.368347273375136,
+    "max_temperature": 39.671952276061674,
+    "temperature_rise": 15.647366985955989,
+    "discharge_duration_s": 3084.281,
+    "charge_duration_s": 10516.0
+  },
+  "robust_std": {
+    "mean_voltage": 0.05447799757966904,
+    "min_voltage": 0.29015175606185367,
+    "voltage_std": 0.01761035285584844,
+    "mean_temperature": 1.2331168589517205,
+    "max_temperature": 1.8145387866600986,
+    "temperature_rise": 1.5958540439696913,
+    "discharge_duration_s": 298.2109052999999,
+    "charge_duration_s": 410.1939072000007
+  },
+  "contamination": 0.05,
+  "training_rows": 636
+}

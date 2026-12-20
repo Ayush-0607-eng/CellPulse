@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: 7 11 22;
+  --surface: 15 23 42;
+  --raised: 24 34 58;
+  --line: 51 65 85;
+  --ink: 226 232 240;
+  --muted: 148 163 184;
+  --brand: 56 189 248;
+  --accent: 129 140 248;
+  --good: 52 211 153;
+  --warn: 251 191 36;
+  --bad: 248 113 113;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: 241 245 249;
+  --surface: 255 255 255;
+  --raised: 241 245 249;
+  --line: 203 213 225;
+  --ink: 15 23 42;
+  --muted: 71 85 105;
+  --brand: 2 132 199;
+  --accent: 79 70 229;
+  --good: 5 150 105;
+  --warn: 180 83 9;
+  --bad: 220 38 38;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(var(--brand) / 0.12), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgb(var(--accent) / 0.12), transparent 55%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-line/60 bg-surface/70 shadow-glass backdrop-blur-md;
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-line/70 bg-raised/60 px-3 py-2 text-sm text-ink placeholder:text-muted/70 transition-colors;
+  }
+  .input-base:hover {
+    @apply border-brand/50;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-brand to-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-[filter,transform] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line/70 bg-raised/50 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand/60 hover:bg-raised;
+  }
+  .table-cell {
+    @apply whitespace-nowrap px-3 py-2 text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

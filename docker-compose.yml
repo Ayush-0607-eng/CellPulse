@@ -1,0 +1,82 @@
+name: ev-battery-intelligence
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: api
+    image: ev-battery-intelligence-backend
+    ports:
+      - "${BACKEND_PORT:-8317}:8317"
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:4317,http://127.0.0.1:4317}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-90}
+      MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-65536}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-true}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-true}
+      MPLCONFIGDIR: /tmp/matplotlib
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+      - ./data/processed:/app/data/processed:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8317/api/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      target: runtime
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    image: ev-battery-intelligence-frontend
+    ports:
+      - "${FRONTEND_PORT:-4317}:8080"
+    environment:
+      BACKEND_UPSTREAM: http://backend:8317
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  trainer:
+    profiles: ["training"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: trainer
+    image: ev-battery-intelligence-trainer
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+
+  backend-tests:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: trainer
+    image: ev-battery-intelligence-trainer
+    command: ["python", "-m", "pytest", "-q"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+
+  frontend-tests:
+    profiles: ["tools"]
+    build:
+      context: ./frontend
+      target: test
+    image: ev-battery-intelligence-frontend-tests

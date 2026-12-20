@@ -1,0 +1,1538 @@
+{
+  "tasks": {
+    "SOH": {
+      "task": "SOH",
+      "target": "soh_percent",
+      "unit": "SOH (%)",
+      "metric_unit": "percentage points",
+      "selected_model": "Ridge Regression",
+      "selection_rule": "Lowest mean grouped cross-validation RMSE on training batteries among the six tuned models; the held-out battery is never used for selection.",
+      "features": [
+        "cycle_number",
+        "discharge_duration_s",
+        "mean_voltage",
+        "min_voltage",
+        "voltage_std",
+        "mean_current",
+        "mean_temperature",
+        "max_temperature",
+        "temperature_rise",
+        "charge_duration_s",
+        "charge_mean_temperature",
+        "charge_max_temperature"
+      ],
+      "feature_labels": {
+        "cycle_number": "Discharge cycle number",
+        "discharge_duration_s": "Discharge duration (s)",
+        "mean_voltage": "Mean discharge voltage (V)",
+        "min_voltage": "Minimum discharge voltage (V)",
+        "voltage_std": "Discharge voltage std-dev (V)",
+        "mean_current": "Mean discharge current (A)",
+        "mean_temperature": "Mean discharge temperature (\u00b0C)",
+        "max_temperature": "Max discharge temperature (\u00b0C)",
+        "temperature_rise": "Temperature rise during discharge (\u00b0C)",
+        "charge_duration_s": "Preceding charge duration (s)",
+        "charge_mean_temperature": "Mean charge temperature (\u00b0C)",
+        "charge_max_temperature": "Max charge temperature (\u00b0C)"
+      },
+      "feature_ranges": {
+        "cycle_number": {
+          "min": 1.0,
+          "max": 168.0,
+          "median": 78.5
+        },
+        "discharge_duration_s": {
+          "min": 2742.843,
+          "max": 3690.234,
+          "median": 3082.937
+        },
+        "mean_voltage": {
+          "min": 3.403885091976961,
+          "max": 3.5735512387791406,
+          "median": 3.4949669384781306
+        },
+        "min_voltage": {
+          "min": 2.1206980945954057,
+          "max": 2.699983457940659,
+          "median": 2.4669040806244142
+        },
+        "voltage_std": {
+          "min": 0.21711532049783672,
+          "max": 0.2701822921841344,
+          "median": 0.2398335886397376
+        },
+        "mean_current": {
+          "min": -1.9997552547832569,
+          "max": -1.5169723774339863,
+          "median": -1.806314481548698
+        },
+        "mean_temperature": {
+          "min": 30.10270376338569,
+          "max": 34.490493589415046,
+          "median": 32.30442111338512
+        },
+        "max_temperature": {
+          "min": 36.372087786130464,
+          "max": 42.0075404495327,
+          "median": 38.98928654038289
+        },
+        "temperature_rise": {
+          "min": 12.993038242364971,
+          "max": 17.655021179851975,
+          "median": 15.125925026553515
+        },
+        "charge_duration_s": {
+          "min": 1671.953,
+          "max": 10815.375,
+          "median": 10502.453
+        },
+        "charge_mean_temperature": {
+          "min": 23.04165740184246,
+          "max": 27.394756753879477,
+          "median": 25.651877816445914
+        },
+        "charge_max_temperature": {
+          "min": 23.11320544763696,
+          "max": 36.186651345077465,
+          "median": 29.48342116452668
+        }
+      },
+      "train_batteries": [
+        "B0005",
+        "B0006",
+        "B0018"
+      ],
+      "holdout_battery": "B0007",
+      "train_rows": 468,
+      "test_rows": 168,
+      "artifact_files": {
+        "Mean Predictor (reference)": "soh_mean_predictor_reference.joblib",
+        "Linear Regression": "soh_linear_regression.joblib",
+        "Ridge Regression": "soh_ridge_regression.joblib",
+        "Lasso Regression": "soh_lasso_regression.joblib",
+        "Random Forest": "soh_random_forest.joblib",
+        "Support Vector Regression": "soh_support_vector_regression.joblib",
+        "XGBoost": "soh_xgboost.joblib"
+      },
+      "comparison": [
+        {
+          "model": "Mean Predictor (reference)",
+          "baseline_cv_rmse": 11.910864883664933,
+          "baseline_train": {
+            "mae": 9.822629402156467,
+            "mse": 129.6712598908156,
+            "rmse": 11.387328918179874,
+            "r2": 0.0
+          },
+          "baseline_test": {
+            "mae": 8.200748631604117,
+            "mse": 104.26858193749243,
+            "rmse": 10.211198849179876,
+            "r2": -0.4321360675122812
+          },
+          "tuned_cv_rmse": 11.910864883664933,
+          "tuned_train": {
+            "mae": 9.822629402156467,
+            "mse": 129.6712598908156,
+            "rmse": 11.387328918179874,
+            "r2": 0.0
+          },
+          "tuned_test": {
+            "mae": 8.200748631604117,
+            "mse": 104.26858193749243,
+            "rmse": 10.211198849179876,
+            "r2": -0.4321360675122812
+          },
+          "best_params": {},
+          "top_configurations": []
+        },
+        {
+          "model": "Linear Regression",
+          "baseline_cv_rmse": 5.6844400478073185,
+          "baseline_train": {
+            "mae": 0.9240416894438371,
+            "mse": 1.5045117690879823,
+            "rmse": 1.2265854104333633,
+            "r2": 0.988397492471695
+          },
+          "baseline_test": {
+            "mae": 5.22342692384954,
+            "mse": 28.572095607840353,
+            "rmse": 5.345287233427251,
+            "r2": 0.6075603227353005
+          },
+          "tuned_cv_rmse": 4.968492554403361,
+          "tuned_train": {
+            "mae": 1.2374707282363233,
+            "mse": 2.7539141796826123,
+            "rmse": 1.659492145110248,
+            "r2": 0.9787623396117117
+          },
+          "tuned_test": {
+            "mae": 2.63639214420911,
+            "mse": 10.445245409198183,
+            "rmse": 3.2319104890448593,
+            "r2": 0.8565338435934852
+          },
+          "best_params": {
+            "scaler": "StandardScaler",
+            "selector__k": 6
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.968492554403361,
+              "train_rmse": 1.093492265120075
+            },
+            {
+              "rank": 2,
+              "params": {
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.968492554403366,
+              "train_rmse": 1.0934922651200754
+            },
+            {
+              "rank": 3,
+              "params": {
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 5.684440047807311,
+              "train_rmse": 0.7659887553863373
+            },
+            {
+              "rank": 4,
+              "params": {
+                "scaler": "StandardScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 5.6844400478073185,
+              "train_rmse": 0.7659887553863367
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 2.463380108793121,
+            "B0006": 6.035116593962105,
+            "B0007": 3.2319104890448593,
+            "B0018": 5.09371949433366
+          },
+          "overfitting_gap_rmse": 1.5724183439346113
+        },
+        {
+          "model": "Ridge Regression",
+          "baseline_cv_rmse": 6.236233608634426,
+          "baseline_train": {
+            "mae": 0.9999036903342087,
+            "mse": 1.7039900303673279,
+            "rmse": 1.305369691071203,
+            "r2": 0.9868591542042384
+          },
+          "baseline_test": {
+            "mae": 5.455430884980506,
+            "mse": 31.528533192058884,
+            "rmse": 5.615027443571303,
+            "r2": 0.5669534513553245
+          },
+          "tuned_cv_rmse": 3.500327880134352,
+          "tuned_train": {
+            "mae": 1.7172384675798569,
+            "mse": 4.737013759926684,
+            "rmse": 2.1764681849102883,
+            "r2": 0.9634690542536928
+          },
+          "tuned_test": {
+            "mae": 3.8449656177667464,
+            "mse": 15.746425434025664,
+            "rmse": 3.968176588059768,
+            "r2": 0.7837217752517254
+          },
+          "best_params": {
+            "model__alpha": 10.0,
+            "scaler": "MinMaxScaler",
+            "selector__k": 6
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__alpha": 10.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 3.500327880134352,
+              "train_rmse": 1.940898073086054
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__alpha": 100.0,
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 3.675504116071076,
+              "train_rmse": 1.83088791830546
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__alpha": 10.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 3.9195714208437504,
+              "train_rmse": 1.7021273979092075
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.1359960399145885,
+              "train_rmse": 1.2900042573386743
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__alpha": 100.0,
+                "scaler": "StandardScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 4.356819899092194,
+              "train_rmse": 1.5579871726701275
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 2.5834893034850697,
+            "B0006": 4.632990805908201,
+            "B0007": 3.968176588059768,
+            "B0018": 1.3899072241823158
+          },
+          "overfitting_gap_rmse": 1.7917084031494799
+        },
+        {
+          "model": "Lasso Regression",
+          "baseline_cv_rmse": 6.38270329917528,
+          "baseline_train": {
+            "mae": 1.0345153802778793,
+            "mse": 1.7957137081264545,
+            "rmse": 1.3400424277337097,
+            "r2": 0.9861517987128492
+          },
+          "baseline_test": {
+            "mae": 5.5191846554085195,
+            "mse": 32.55815517383464,
+            "rmse": 5.70597539197591,
+            "r2": 0.5528115233785107
+          },
+          "tuned_cv_rmse": 3.7991311873410694,
+          "tuned_train": {
+            "mae": 1.2645128861181965,
+            "mse": 2.93361424585978,
+            "rmse": 1.7127796839815037,
+            "r2": 0.9773765270089154
+          },
+          "tuned_test": {
+            "mae": 2.7622854658856006,
+            "mse": 10.347525383112686,
+            "rmse": 3.2167569667465843,
+            "r2": 0.8578760348007961
+          },
+          "best_params": {
+            "model__alpha": 0.1,
+            "scaler": "MinMaxScaler",
+            "selector__k": 6
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__alpha": 0.1,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 3.7991311873410694,
+              "train_rmse": 1.2850152657358043
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__alpha": 0.1,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 4.041844495816712,
+              "train_rmse": 1.2098752206430452
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__alpha": 0.1,
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.548910379485808,
+              "train_rmse": 1.1367326220618164
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.6089416127419005,
+              "train_rmse": 1.6438279688379491
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 4.722789659322153,
+              "train_rmse": 3.996186699705698
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 2.0596703728979553,
+            "B0006": 5.835244173891977,
+            "B0007": 3.2167569667465843,
+            "B0018": 2.49942213050712
+          },
+          "overfitting_gap_rmse": 1.5039772827650806
+        },
+        {
+          "model": "Random Forest",
+          "baseline_cv_rmse": 5.445089539112584,
+          "baseline_train": {
+            "mae": 0.1778328882691819,
+            "mse": 0.13351364691298137,
+            "rmse": 0.36539519278854965,
+            "r2": 0.9989703682448571
+          },
+          "baseline_test": {
+            "mae": 1.5942353477864035,
+            "mse": 4.369306946760025,
+            "rmse": 2.0902887233011676,
+            "r2": 0.939987271791629
+          },
+          "tuned_cv_rmse": 4.553694428285622,
+          "tuned_train": {
+            "mae": 0.17481588658465586,
+            "mse": 0.09136516866045101,
+            "rmse": 0.30226671775180775,
+            "r2": 0.9992954092623347
+          },
+          "tuned_test": {
+            "mae": 2.0663595365074636,
+            "mse": 6.568193421996687,
+            "rmse": 2.5628486927629357,
+            "r2": 0.9097854164385062
+          },
+          "best_params": {
+            "model__n_estimators": 400,
+            "model__min_samples_leaf": 1,
+            "model__max_features": 0.5,
+            "model__max_depth": null
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__n_estimators": 400,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 0.5,
+                "model__max_depth": null
+              },
+              "cv_rmse": 4.553694428285622,
+              "train_rmse": 0.2636546455187358
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__n_estimators": 200,
+                "model__min_samples_leaf": 3,
+                "model__max_features": 0.5,
+                "model__max_depth": 5
+              },
+              "cv_rmse": 4.571065599552251,
+              "train_rmse": 0.5516406951551247
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__n_estimators": 100,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 0.5,
+                "model__max_depth": null
+              },
+              "cv_rmse": 4.579101158615919,
+              "train_rmse": 0.2826002686636123
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__n_estimators": 400,
+                "model__min_samples_leaf": 5,
+                "model__max_features": 0.5,
+                "model__max_depth": null
+              },
+              "cv_rmse": 4.59527167524725,
+              "train_rmse": 0.5037064619926784
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__n_estimators": 400,
+                "model__min_samples_leaf": 3,
+                "model__max_features": 0.5,
+                "model__max_depth": 3
+              },
+              "cv_rmse": 4.598185428069004,
+              "train_rmse": 1.2065019530486338
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 1.7190321279942944,
+            "B0006": 7.908452310820517,
+            "B0007": 2.5628486927629357,
+            "B0018": 2.341570069899654
+          },
+          "overfitting_gap_rmse": 2.260581975011128
+        },
+        {
+          "model": "Support Vector Regression",
+          "baseline_cv_rmse": 8.267734210669012,
+          "baseline_train": {
+            "mae": 0.611725135519482,
+            "mse": 0.5904476835668203,
+            "rmse": 0.7684059367071681,
+            "r2": 0.9954465801900592
+          },
+          "baseline_test": {
+            "mae": 4.6666467807374525,
+            "mse": 31.70748699214094,
+            "rmse": 5.630940151710098,
+            "r2": 0.5644955087348952
+          },
+          "tuned_cv_rmse": 4.763615301438652,
+          "tuned_train": {
+            "mae": 1.1800127234126794,
+            "mse": 2.5295419974657714,
+            "rmse": 1.5904533936792273,
+            "r2": 0.9804926550447981
+          },
+          "tuned_test": {
+            "mae": 8.422671849478132,
+            "mse": 74.50453762692162,
+            "rmse": 8.631601104483549,
+            "r2": -0.023324893713485784
+          },
+          "best_params": {
+            "model__regressor__C": 0.1,
+            "model__regressor__epsilon": 0.1,
+            "model__regressor__kernel": "linear",
+            "scaler": "MinMaxScaler"
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__regressor__C": 0.1,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "linear",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 4.763615301438652,
+              "train_rmse": 1.2282258971269133
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__regressor__C": 0.1,
+                "model__regressor__epsilon": 0.01,
+                "model__regressor__kernel": "linear",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 5.009598884958481,
+              "train_rmse": 1.207380240711731
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__regressor__C": 100.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "linear",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 5.692162441826777,
+              "train_rmse": 0.8879184705016302
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__regressor__C": 10.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "linear",
+                "scaler": "StandardScaler"
+              },
+              "cv_rmse": 5.714042441633395,
+              "train_rmse": 0.8843770742970548
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__regressor__C": 100.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "linear",
+                "scaler": "StandardScaler"
+              },
+              "cv_rmse": 5.752789818848945,
+              "train_rmse": 0.884833476747812
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 5.40771924700899,
+            "B0006": 5.351685749346486,
+            "B0007": 8.631601104483549,
+            "B0018": 2.484624421866382
+          },
+          "overfitting_gap_rmse": 7.041147710804322
+        },
+        {
+          "model": "XGBoost",
+          "baseline_cv_rmse": 5.468631215243761,
+          "baseline_train": {
+            "mae": 0.0033074294621579367,
+            "mse": 2.349749319146386e-05,
+            "rmse": 0.004847421292962255,
+            "r2": 0.9999998187918185
+          },
+          "baseline_test": {
+            "mae": 1.7983649111557278,
+            "mse": 6.223261036933263,
+            "rmse": 2.4946464753413986,
+            "r2": 0.9145230862171027
+          },
+          "tuned_cv_rmse": 4.355147642200518,
+          "tuned_train": {
+            "mae": 0.5906706472324922,
+            "mse": 0.6484831249435786,
+            "rmse": 0.8052844993811682,
+            "r2": 0.994999021946038
+          },
+          "tuned_test": {
+            "mae": 1.9734886007423722,
+            "mse": 6.124116672729038,
+            "rmse": 2.4746952686601715,
+            "r2": 0.9158848408053886
+          },
+          "best_params": {
+            "model__subsample": 0.7,
+            "model__reg_lambda": 10.0,
+            "model__n_estimators": 200,
+            "model__max_depth": 2,
+            "model__learning_rate": 0.05,
+            "model__colsample_bytree": 0.7
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__subsample": 0.7,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 2,
+                "model__learning_rate": 0.05,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 4.355147642200518,
+              "train_rmse": 0.5316607919813333
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__subsample": 1.0,
+                "model__reg_lambda": 5.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 2,
+                "model__learning_rate": 0.1,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 4.523194352315942,
+              "train_rmse": 0.34174947058988225
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__subsample": 0.7,
+                "model__reg_lambda": 1.0,
+                "model__n_estimators": 100,
+                "model__max_depth": 3,
+                "model__learning_rate": 0.2,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 4.6827006549940196,
+              "train_rmse": 0.1718712551544234
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__subsample": 1.0,
+                "model__reg_lambda": 5.0,
+                "model__n_estimators": 400,
+                "model__max_depth": 2,
+                "model__learning_rate": 0.1,
+                "model__colsample_bytree": 1.0
+              },
+              "cv_rmse": 4.784123443852887,
+              "train_rmse": 0.20848531532435555
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__subsample": 0.7,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 4,
+                "model__learning_rate": 0.05,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 4.799182984274187,
+              "train_rmse": 0.2971709760623745
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 1.55569411224293,
+            "B0006": 7.445504906654123,
+            "B0007": 2.4746952686601715,
+            "B0018": 2.6985287742931545
+          },
+          "overfitting_gap_rmse": 1.6694107692790032
+        }
+      ],
+      "global_shap_importance": [
+        {
+          "feature": "mean_voltage",
+          "label": "Mean discharge voltage (V)",
+          "mean_abs_shap": 3.0755618487819496
+        },
+        {
+          "feature": "cycle_number",
+          "label": "Discharge cycle number",
+          "mean_abs_shap": 2.0289136380291994
+        },
+        {
+          "feature": "discharge_duration_s",
+          "label": "Discharge duration (s)",
+          "mean_abs_shap": 1.6053982337539479
+        },
+        {
+          "feature": "mean_current",
+          "label": "Mean discharge current (A)",
+          "mean_abs_shap": 1.4559818515812988
+        },
+        {
+          "feature": "temperature_rise",
+          "label": "Temperature rise during discharge (\u00b0C)",
+          "mean_abs_shap": 1.0345187082098772
+        },
+        {
+          "feature": "max_temperature",
+          "label": "Max discharge temperature (\u00b0C)",
+          "mean_abs_shap": 0.5588087716622075
+        },
+        {
+          "feature": "charge_max_temperature",
+          "label": "Max charge temperature (\u00b0C)",
+          "mean_abs_shap": 1.055248104347719e-07
+        },
+        {
+          "feature": "charge_duration_s",
+          "label": "Preceding charge duration (s)",
+          "mean_abs_shap": 7.339539835153157e-08
+        },
+        {
+          "feature": "mean_temperature",
+          "label": "Mean discharge temperature (\u00b0C)",
+          "mean_abs_shap": 1.8549289702124704e-08
+        },
+        {
+          "feature": "voltage_std",
+          "label": "Discharge voltage std-dev (V)",
+          "mean_abs_shap": 1.0259258416345758e-08
+        },
+        {
+          "feature": "min_voltage",
+          "label": "Minimum discharge voltage (V)",
+          "mean_abs_shap": 4.5847185095989775e-09
+        },
+        {
+          "feature": "charge_mean_temperature",
+          "label": "Mean charge temperature (\u00b0C)",
+          "mean_abs_shap": 0.0
+        }
+      ],
+      "shap_base_value": 80.82021260744679,
+      "holdout_rmse_of_selected": 3.968176588059768
+    },
+    "RUL": {
+      "task": "RUL",
+      "target": "rul_cycles",
+      "unit": "RUL (cycles)",
+      "metric_unit": "cycles",
+      "selected_model": "Support Vector Regression",
+      "selection_rule": "Lowest mean grouped cross-validation RMSE on training batteries among the six tuned models; the held-out battery is never used for selection.",
+      "features": [
+        "cycle_number",
+        "current_capacity_ah",
+        "soh_percent",
+        "previous_capacity_ah",
+        "rolling_mean_capacity_ah",
+        "degradation_rate_percent_per_cycle",
+        "mean_temperature",
+        "max_temperature",
+        "discharge_duration_s"
+      ],
+      "feature_labels": {
+        "cycle_number": "Discharge cycle number",
+        "current_capacity_ah": "Current capacity (Ah)",
+        "soh_percent": "Current SOH (%)",
+        "previous_capacity_ah": "Previous-cycle capacity (Ah)",
+        "rolling_mean_capacity_ah": "Rolling mean capacity (Ah)",
+        "degradation_rate_percent_per_cycle": "Degradation rate (SOH %/cycle)",
+        "mean_temperature": "Mean discharge temperature (\u00b0C)",
+        "max_temperature": "Max discharge temperature (\u00b0C)",
+        "discharge_duration_s": "Discharge duration (s)"
+      },
+      "feature_ranges": {
+        "cycle_number": {
+          "min": 6.0,
+          "max": 102.0,
+          "median": 43.0
+        },
+        "current_capacity_ah": {
+          "min": 1.4735077809902477,
+          "max": 2.0138990759931645,
+          "median": 1.726707440085764
+        },
+        "soh_percent": {
+          "min": 79.44386239170184,
+          "max": 100.29655100152762,
+          "median": 91.11466723361723
+        },
+        "previous_capacity_ah": {
+          "min": 1.480413677976106,
+          "max": 2.0138990759931645,
+          "median": 1.7327697147429955
+        },
+        "rolling_mean_capacity_ah": {
+          "min": 1.4862358166072411,
+          "max": 2.0132357393071105,
+          "median": 1.7414445814648825
+        },
+        "degradation_rate_percent_per_cycle": {
+          "min": -1.1417560512469578,
+          "max": 0.9134614145557322,
+          "median": -0.3381937554448939
+        },
+        "mean_temperature": {
+          "min": 30.10270376338569,
+          "max": 34.31088483888259,
+          "median": 31.759815453754253
+        },
+        "max_temperature": {
+          "min": 36.372087786130464,
+          "max": 40.71218198711114,
+          "median": 38.1983618706913
+        },
+        "discharge_duration_s": {
+          "min": 2954.797,
+          "max": 3652.281,
+          "median": 3283.797
+        }
+      },
+      "train_batteries": [
+        "B0005",
+        "B0006",
+        "B0018"
+      ],
+      "holdout_battery": "B0007",
+      "train_rows": 225,
+      "test_rows": 120,
+      "artifact_files": {
+        "Mean Predictor (reference)": "rul_mean_predictor_reference.joblib",
+        "Linear Regression": "rul_linear_regression.joblib",
+        "Ridge Regression": "rul_ridge_regression.joblib",
+        "Lasso Regression": "rul_lasso_regression.joblib",
+        "Random Forest": "rul_random_forest.joblib",
+        "Support Vector Regression": "rul_support_vector_regression.joblib",
+        "XGBoost": "rul_xgboost.joblib"
+      },
+      "comparison": [
+        {
+          "model": "Mean Predictor (reference)",
+          "baseline_cv_rmse": 25.26468738953497,
+          "baseline_train": {
+            "mae": 20.69368888888889,
+            "mse": 612.9717728395061,
+            "rmse": 24.75826675758031,
+            "r2": 0.0
+          },
+          "baseline_test": {
+            "mae": 33.535777777777774,
+            "mse": 1624.3682271604941,
+            "rmse": 40.303451802054056,
+            "r2": -0.3537341986197602
+          },
+          "tuned_cv_rmse": 25.26468738953497,
+          "tuned_train": {
+            "mae": 20.69368888888889,
+            "mse": 612.9717728395061,
+            "rmse": 24.75826675758031,
+            "r2": 0.0
+          },
+          "tuned_test": {
+            "mae": 33.535777777777774,
+            "mse": 1624.3682271604941,
+            "rmse": 40.303451802054056,
+            "r2": -0.3537341986197602
+          },
+          "best_params": {},
+          "top_configurations": []
+        },
+        {
+          "model": "Linear Regression",
+          "baseline_cv_rmse": 443.20811961225695,
+          "baseline_train": {
+            "mae": 3.049475623186049,
+            "mse": 16.276587668633105,
+            "rmse": 4.034425320740627,
+            "r2": 0.9734464319731493
+          },
+          "baseline_test": {
+            "mae": 18.215970893989077,
+            "mse": 360.4217217407147,
+            "rmse": 18.984776051897864,
+            "r2": 0.6996277060289897
+          },
+          "tuned_cv_rmse": 443.20811961224905,
+          "tuned_train": {
+            "mae": 3.049475623186048,
+            "mse": 16.276587668633073,
+            "rmse": 4.034425320740622,
+            "r2": 0.9734464319731494
+          },
+          "tuned_test": {
+            "mae": 18.21597089398907,
+            "mse": 360.4217217407147,
+            "rmse": 18.984776051897864,
+            "r2": 0.6996277060289897
+          },
+          "best_params": {
+            "scaler": "MinMaxScaler",
+            "selector__k": "all"
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 443.20811961224905,
+              "train_rmse": 0.5928207420232483
+            },
+            {
+              "rank": 2,
+              "params": {
+                "scaler": "StandardScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 443.20811961225695,
+              "train_rmse": 0.5928207420232567
+            },
+            {
+              "rank": 3,
+              "params": {
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 486.02186269116487,
+              "train_rmse": 0.7207989327863448
+            },
+            {
+              "rank": 4,
+              "params": {
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 486.02186269117175,
+              "train_rmse": 0.7207989327863489
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 4.570884054082882,
+            "B0006": 98.46612982155153,
+            "B0007": 18.984776051897864,
+            "B0018": 18.075772031621764
+          },
+          "overfitting_gap_rmse": 14.950350731157242
+        },
+        {
+          "model": "Ridge Regression",
+          "baseline_cv_rmse": 30.307480852779445,
+          "baseline_train": {
+            "mae": 3.196227667960029,
+            "mse": 17.804038745890605,
+            "rmse": 4.219483232090229,
+            "r2": 0.970954553643774
+          },
+          "baseline_test": {
+            "mae": 19.611766425123598,
+            "mse": 415.76628319642293,
+            "rmse": 20.39034779488626,
+            "r2": 0.6535040351165307
+          },
+          "tuned_cv_rmse": 22.200071627838895,
+          "tuned_train": {
+            "mae": 9.440319372191993,
+            "mse": 131.5401024118723,
+            "rmse": 11.469093356140768,
+            "r2": 0.7854059383476483
+          },
+          "tuned_test": {
+            "mae": 26.408033244251154,
+            "mse": 832.4207183314431,
+            "rmse": 28.851702173900296,
+            "r2": 0.30626789221631234
+          },
+          "best_params": {
+            "model__alpha": 100.0,
+            "scaler": "StandardScaler",
+            "selector__k": 6
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__alpha": 100.0,
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 22.200071627838895,
+              "train_rmse": 9.719411445810922
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__alpha": 10.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 22.46943970198414,
+              "train_rmse": 10.404006255360834
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__alpha": 10.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 23.471299698277946,
+              "train_rmse": 10.008479413293827
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__alpha": 100.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 23.587080198846973,
+              "train_rmse": 17.67117525460171
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__alpha": 100.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 23.71196462593498,
+              "train_rmse": 17.59924422298084
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 8.736985450217688,
+            "B0006": 49.880803778874075,
+            "B0007": 28.851702173900296,
+            "B0018": 11.63247547061297
+          },
+          "overfitting_gap_rmse": 17.38260881775953
+        },
+        {
+          "model": "Lasso Regression",
+          "baseline_cv_rmse": 31.73528352831289,
+          "baseline_train": {
+            "mae": 3.0529581602660487,
+            "mse": 16.3222953506587,
+            "rmse": 4.040086057333272,
+            "r2": 0.9733718646210282
+          },
+          "baseline_test": {
+            "mae": 18.732386099023394,
+            "mse": 379.7491117954866,
+            "rmse": 19.48715248042891,
+            "r2": 0.6835204290891146
+          },
+          "tuned_cv_rmse": 25.071190577711246,
+          "tuned_train": {
+            "mae": 7.336834156740919,
+            "mse": 97.73101638557212,
+            "rmse": 9.885899877379506,
+            "r2": 0.8405619626938989
+          },
+          "tuned_test": {
+            "mae": 21.44775226329757,
+            "mse": 618.5433566756066,
+            "rmse": 24.87053189370116,
+            "r2": 0.48451140495122735
+          },
+          "best_params": {
+            "model__alpha": 1.0,
+            "scaler": "MinMaxScaler",
+            "selector__k": 6
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 25.071190577711246,
+              "train_rmse": 8.77595077512296
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 25.071214769599948,
+              "train_rmse": 8.775953612327443
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "StandardScaler",
+                "selector__k": 6
+              },
+              "cv_rmse": 25.303251608071957,
+              "train_rmse": 5.086072118678525
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__alpha": 1.0,
+                "scaler": "StandardScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 26.035596549759067,
+              "train_rmse": 4.967804151750017
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__alpha": 0.1,
+                "scaler": "MinMaxScaler",
+                "selector__k": "all"
+              },
+              "cv_rmse": 28.408486661956598,
+              "train_rmse": 2.7436652703146067
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 8.416885108044866,
+            "B0006": 54.75260339075137,
+            "B0007": 24.87053189370116,
+            "B0018": 11.151381651968176
+          },
+          "overfitting_gap_rmse": 14.984632016321653
+        },
+        {
+          "model": "Random Forest",
+          "baseline_cv_rmse": 23.8980182144402,
+          "baseline_train": {
+            "mae": 1.1496888888888888,
+            "mse": 3.255108444444445,
+            "rmse": 1.804191908984309,
+            "r2": 0.9946896275021514
+          },
+          "baseline_test": {
+            "mae": 19.905749999999998,
+            "mse": 479.9272475,
+            "rmse": 21.907241896231483,
+            "r2": 0.6000328515869158
+          },
+          "tuned_cv_rmse": 20.977661848415426,
+          "tuned_train": {
+            "mae": 1.7839256935649854,
+            "mse": 5.906317023533581,
+            "rmse": 2.430291551138172,
+            "r2": 0.9903644551262558
+          },
+          "tuned_test": {
+            "mae": 22.243277954427818,
+            "mse": 664.7406406584117,
+            "rmse": 25.782564664098327,
+            "r2": 0.44601099465928606
+          },
+          "best_params": {
+            "model__n_estimators": 100,
+            "model__min_samples_leaf": 3,
+            "model__max_features": 0.5,
+            "model__max_depth": 8
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__n_estimators": 100,
+                "model__min_samples_leaf": 3,
+                "model__max_features": 0.5,
+                "model__max_depth": 8
+              },
+              "cv_rmse": 20.977661848415426,
+              "train_rmse": 2.0650884542789316
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__n_estimators": 100,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 0.5,
+                "model__max_depth": 5
+              },
+              "cv_rmse": 21.022169370972694,
+              "train_rmse": 1.7937868598131115
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__n_estimators": 100,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 0.5,
+                "model__max_depth": 3
+              },
+              "cv_rmse": 21.06297864760153,
+              "train_rmse": 4.539629497959783
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__n_estimators": 400,
+                "model__min_samples_leaf": 5,
+                "model__max_features": 0.5,
+                "model__max_depth": null
+              },
+              "cv_rmse": 21.091039924341246,
+              "train_rmse": 2.9526382296860234
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__n_estimators": 100,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 0.5,
+                "model__max_depth": null
+              },
+              "cv_rmse": 21.270902069162258,
+              "train_rmse": 1.2939928983587636
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 7.1470213525573785,
+            "B0006": 49.15447870881561,
+            "B0007": 25.782564664098327,
+            "B0018": 7.49355684277091
+          },
+          "overfitting_gap_rmse": 23.352273112960155
+        },
+        {
+          "model": "Support Vector Regression",
+          "baseline_cv_rmse": 19.99945338721385,
+          "baseline_train": {
+            "mae": 2.0814374652208643,
+            "mse": 6.291805696082875,
+            "rmse": 2.508347204053473,
+            "r2": 0.9897355702580937
+          },
+          "baseline_test": {
+            "mae": 20.10474599117974,
+            "mse": 508.8147574912577,
+            "rmse": 22.55692260684639,
+            "r2": 0.5759582547471982
+          },
+          "tuned_cv_rmse": 19.69692908026125,
+          "tuned_train": {
+            "mae": 2.112183486521748,
+            "mse": 6.331392995038634,
+            "rmse": 2.516225942764011,
+            "r2": 0.9896709876774434
+          },
+          "tuned_test": {
+            "mae": 19.952299781625314,
+            "mse": 496.485732265822,
+            "rmse": 22.281959794098498,
+            "r2": 0.5862331559698685
+          },
+          "best_params": {
+            "model__regressor__C": 1.0,
+            "model__regressor__epsilon": 0.1,
+            "model__regressor__kernel": "rbf",
+            "scaler": "MinMaxScaler"
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__regressor__C": 1.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "rbf",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 19.69692908026125,
+              "train_rmse": 2.030797897120982
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__regressor__C": 10.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "rbf",
+                "scaler": "StandardScaler"
+              },
+              "cv_rmse": 19.86713479345038,
+              "train_rmse": 1.7016801470062195
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__regressor__C": 1.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "rbf",
+                "scaler": "StandardScaler"
+              },
+              "cv_rmse": 19.99945338721385,
+              "train_rmse": 2.070542828874259
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__regressor__C": 1.0,
+                "model__regressor__epsilon": 0.01,
+                "model__regressor__kernel": "rbf",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 20.015885084132183,
+              "train_rmse": 1.3364324110031134
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__regressor__C": 10.0,
+                "model__regressor__epsilon": 0.1,
+                "model__regressor__kernel": "rbf",
+                "scaler": "MinMaxScaler"
+              },
+              "cv_rmse": 20.06707573402112,
+              "train_rmse": 1.6924016324165796
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 6.48458487850636,
+            "B0006": 41.18874314878632,
+            "B0007": 22.281959794098498,
+            "B0018": 10.121816309537623
+          },
+          "overfitting_gap_rmse": 19.76573385133449
+        },
+        {
+          "model": "XGBoost",
+          "baseline_cv_rmse": 25.276445706685383,
+          "baseline_train": {
+            "mae": 0.003383687697350979,
+            "mse": 2.5045714210136794e-05,
+            "rmse": 0.005004569333133151,
+            "r2": 0.9999999403953552
+          },
+          "baseline_test": {
+            "mae": 26.07405662536621,
+            "mse": 894.1890258789062,
+            "rmse": 29.90299359393481,
+            "r2": 0.254790723323822
+          },
+          "tuned_cv_rmse": 21.6936092376709,
+          "tuned_train": {
+            "mae": 5.970439910888672,
+            "mse": 60.13035583496094,
+            "rmse": 7.754376560044072,
+            "r2": 0.9019035696983337
+          },
+          "tuned_test": {
+            "mae": 26.242647171020508,
+            "mse": 1016.7383422851562,
+            "rmse": 31.886334726417775,
+            "r2": 0.15265917778015137
+          },
+          "best_params": {
+            "model__subsample": 1.0,
+            "model__reg_lambda": 10.0,
+            "model__n_estimators": 200,
+            "model__max_depth": 3,
+            "model__learning_rate": 0.01,
+            "model__colsample_bytree": 0.7
+          },
+          "top_configurations": [
+            {
+              "rank": 1,
+              "params": {
+                "model__subsample": 1.0,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 3,
+                "model__learning_rate": 0.01,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 21.6936092376709,
+              "train_rmse": 7.165921211242676
+            },
+            {
+              "rank": 2,
+              "params": {
+                "model__subsample": 0.7,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 4,
+                "model__learning_rate": 0.05,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 22.132250150044758,
+              "train_rmse": 0.9441636006037394
+            },
+            {
+              "rank": 3,
+              "params": {
+                "model__subsample": 1.0,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 100,
+                "model__max_depth": 3,
+                "model__learning_rate": 0.1,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 22.54021167755127,
+              "train_rmse": 0.9834456642468771
+            },
+            {
+              "rank": 4,
+              "params": {
+                "model__subsample": 1.0,
+                "model__reg_lambda": 5.0,
+                "model__n_estimators": 200,
+                "model__max_depth": 2,
+                "model__learning_rate": 0.1,
+                "model__colsample_bytree": 0.7
+              },
+              "cv_rmse": 22.607555707295734,
+              "train_rmse": 0.9134078025817871
+            },
+            {
+              "rank": 5,
+              "params": {
+                "model__subsample": 0.7,
+                "model__reg_lambda": 10.0,
+                "model__n_estimators": 100,
+                "model__max_depth": 6,
+                "model__learning_rate": 0.01,
+                "model__colsample_bytree": 1.0
+              },
+              "cv_rmse": 22.690866152445476,
+              "train_rmse": 12.76394526163737
+            }
+          ],
+          "leave_one_battery_out_rmse": {
+            "B0005": 9.423853019721005,
+            "B0006": 40.27945896425528,
+            "B0007": 31.886334726417775,
+            "B0018": 10.985762659058855
+          },
+          "overfitting_gap_rmse": 24.131958166373703
+        }
+      ],
+      "global_shap_importance": [
+        {
+          "feature": "soh_percent",
+          "label": "Current SOH (%)",
+          "mean_abs_shap": 12.999992316720913
+        },
+        {
+          "feature": "cycle_number",
+          "label": "Discharge cycle number",
+          "mean_abs_shap": 6.020024119091614
+        },
+        {
+          "feature": "discharge_duration_s",
+          "label": "Discharge duration (s)",
+          "mean_abs_shap": 3.077165297820355
+        },
+        {
+          "feature": "max_temperature",
+          "label": "Max discharge temperature (\u00b0C)",
+          "mean_abs_shap": 2.985430021354548
+        },
+        {
+          "feature": "degradation_rate_percent_per_cycle",
+          "label": "Degradation rate (SOH %/cycle)",
+          "mean_abs_shap": 1.6685890581298142
+        },
+        {
+          "feature": "current_capacity_ah",
+          "label": "Current capacity (Ah)",
+          "mean_abs_shap": 1.4812009887540258
+        },
+        {
+          "feature": "rolling_mean_capacity_ah",
+          "label": "Rolling mean capacity (Ah)",
+          "mean_abs_shap": 1.19193085878793
+        },
+        {
+          "feature": "mean_temperature",
+          "label": "Mean discharge temperature (\u00b0C)",
+          "mean_abs_shap": 1.1234914550135615
+        },
+        {
+          "feature": "previous_capacity_ah",
+          "label": "Previous-cycle capacity (Ah)",
+          "mean_abs_shap": 0.9276067091235571
+        }
+      ],
+      "shap_base_value": 37.21182551067283,
+      "holdout_rmse_of_selected": 22.281959794098498
+    }
+  }
+}

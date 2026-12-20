@@ -1,0 +1,247 @@
+{
+  "descriptive_statistics": {
+    "cycle_number": {
+      "count": 636.0,
+      "mean": 80.76415094339623,
+      "std": 47.137103139128456,
+      "min": 1.0,
+      "25%": 40.0,
+      "50%": 80.0,
+      "75%": 120.0,
+      "max": 168.0
+    },
+    "discharge_duration_s": {
+      "count": 636.0,
+      "mean": 3116.9777012578616,
+      "std": 242.19722439337963,
+      "min": 2742.843,
+      "25%": 2891.99625,
+      "50%": 3084.281,
+      "75%": 3311.828,
+      "max": 3690.234
+    },
+    "mean_voltage": {
+      "count": 636.0,
+      "mean": 3.498623017869267,
+      "std": 0.04753174790886963,
+      "min": 3.403885091976961,
+      "25%": 3.4667202562475206,
+      "50%": 3.5025200757459167,
+      "75%": 3.5410594539355618,
+      "max": 3.5735512387791406
+    },
+    "min_voltage": {
+      "count": 636.0,
+      "mean": 2.387737440761237,
+      "std": 0.2199060507844478,
+      "min": 1.7370300333706354,
+      "25%": 2.1866625972558613,
+      "50%": 2.4210344794657197,
+      "75%": 2.5291820911817515,
+      "max": 2.699983457940659
+    },
+    "voltage_std": {
+      "count": 636.0,
+      "mean": 0.24722780729168228,
+      "std": 0.016712863159383445,
+      "min": 0.21711532049783672,
+      "25%": 0.23388489055265024,
+      "50%": 0.24408890199941002,
+      "75%": 0.25829597402622634,
+      "max": 0.29220641599968367
+    },
+    "mean_current": {
+      "count": 636.0,
+      "mean": -1.834068629703466,
+      "std": 0.10272614140669678,
+      "min": -1.9997552547832569,
+      "25%": -1.9126008239175052,
+      "50%": -1.8510495120332489,
+      "75%": -1.7730230054678229,
+      "max": -1.5169723774339863
+    },
+    "mean_temperature": {
+      "count": 636.0,
+      "mean": 32.327554601517576,
+      "std": 0.9711467682648106,
+      "min": 30.10270376338569,
+      "25%": 31.516568007048473,
+      "50%": 32.368347273375136,
+      "75%": 33.17511847270234,
+      "max": 34.490493589415046
+    },
+    "max_temperature": {
+      "count": 636.0,
+      "mean": 39.57145578249897,
+      "std": 1.438533365264564,
+      "min": 36.372087786130464,
+      "25%": 38.370833946879074,
+      "50%": 39.671952276061674,
+      "75%": 40.87048701551345,
+      "max": 42.33252236723314
+    },
+    "temperature_rise": {
+      "count": 636.0,
+      "mean": 15.623464902918606,
+      "std": 1.2327508590259468,
+      "min": 12.993038242364971,
+      "25%": 14.589945695015148,
+      "50%": 15.647366985955989,
+      "75%": 16.750586004546328,
+      "max": 17.655021179851975
+    },
+    "charge_duration_s": {
+      "count": 636.0,
+      "mean": 10392.301927672957,
+      "std": 820.1414854135904,
+      "min": 1671.953,
+      "25%": 10208.062,
+      "50%": 10516.0,
+      "75%": 10789.985,
+      "max": 10815.375
+    },
+    "charge_mean_temperature": {
+      "count": 636.0,
+      "mean": 25.665117143793864,
+      "std": 0.6564860770796409,
+      "min": 23.04165740184246,
+      "25%": 25.32230309844087,
+      "50%": 25.605118291971316,
+      "75%": 25.99588072384603,
+      "max": 27.394756753879477
+    },
+    "charge_max_temperature": {
+      "count": 636.0,
+      "mean": 30.0055027364157,
+      "std": 1.9403849087195273,
+      "min": 23.11320544763696,
+      "25%": 28.952647860119438,
+      "50%": 29.447423011958165,
+      "75%": 30.260849029373652,
+      "max": 36.186651345077465
+    },
+    "capacity_ah": {
+      "count": 636.0,
+      "mean": 1.5816518122788688,
+      "std": 0.19876466837791598,
+      "min": 1.15381833159625,
+      "25%": 1.4211226690112522,
+      "50%": 1.5596947155156364,
+      "75%": 1.7634860433534145,
+      "max": 2.035337591005598
+    },
+    "soh_percent": {
+      "count": 636.0,
+      "mean": 83.3109359527683,
+      "std": 10.99799982501812,
+      "min": 56.97473712535923,
+      "25%": 75.26409733171917,
+      "50%": 82.77079595966288,
+      "75%": 93.05776704928739,
+      "max": 100.64068021427622
+    }
+  },
+  "outlier_analysis": {
+    "discharge_duration_s": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 2262.248625,
+      "upper_fence": 3941.5756249999995
+    },
+    "mean_voltage": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 3.3552114597154588,
+      "upper_fence": 3.6525682504676236
+    },
+    "min_voltage": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 1.672883356367026,
+      "upper_fence": 3.042961332070587
+    },
+    "voltage_std": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 0.1972682653422861,
+      "upper_fence": 0.29491259923659047
+    },
+    "mean_current": {
+      "iqr_outliers": 9,
+      "z_score_outliers": 3,
+      "lower_fence": -2.1219675515920287,
+      "upper_fence": -1.5636562777932994
+    },
+    "mean_temperature": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 29.02874230856768,
+      "upper_fence": 35.662944171183135
+    },
+    "max_temperature": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 34.621354343927514,
+      "upper_fence": 44.61996661846501
+    },
+    "temperature_rise": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 11.348985230718377,
+      "upper_fence": 19.991546468843097
+    },
+    "charge_duration_s": {
+      "iqr_outliers": 11,
+      "z_score_outliers": 8,
+      "lower_fence": 9335.177499999998,
+      "upper_fence": 11662.8695
+    },
+    "charge_mean_temperature": {
+      "iqr_outliers": 41,
+      "z_score_outliers": 6,
+      "lower_fence": 24.311936660333124,
+      "upper_fence": 27.006247161953773
+    },
+    "charge_max_temperature": {
+      "iqr_outliers": 111,
+      "z_score_outliers": 7,
+      "lower_fence": 26.990346106238114,
+      "upper_fence": 32.22315078325497
+    },
+    "capacity_ah": {
+      "iqr_outliers": 0,
+      "z_score_outliers": 0,
+      "lower_fence": 0.9075776074980086,
+      "upper_fence": 2.277031104866658
+    }
+  },
+  "missing_values": {
+    "previous_capacity_ah": 4,
+    "degradation_rate_percent_per_cycle": 20
+  },
+  "correlation_with_soh": {
+    "cycle_number": -0.8942,
+    "discharge_duration_s": 0.8876,
+    "mean_voltage": 0.9549,
+    "min_voltage": -0.2001,
+    "voltage_std": -0.1708,
+    "mean_current": -0.8817,
+    "mean_temperature": -0.5637,
+    "max_temperature": -0.5613,
+    "temperature_rise": -0.66,
+    "charge_duration_s": -0.1735,
+    "charge_mean_temperature": 0.019,
+    "charge_max_temperature": 0.051,
+    "capacity_ah": 0.9579
+  },
+  "anomaly_feature_set": [
+    "mean_voltage",
+    "min_voltage",
+    "voltage_std",
+    "mean_temperature",
+    "max_temperature",
+    "temperature_rise",
+    "discharge_duration_s",
+    "charge_duration_s"
+  ]
+}
